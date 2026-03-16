@@ -1,0 +1,10 @@
+# No Python packages are required for the current audio extraction script.
+# Install the system dependency separately:
+#   Ubuntu/Debian: sudo apt install ffmpeg
+#   Fedora: sudo dnf install ffmpeg
+#   Arch: sudo pacman -S ffmpeg
+
+openai-whisper
+sentencepiece
+torch
+transformers
