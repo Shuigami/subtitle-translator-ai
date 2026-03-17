@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subtitle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+        <span>Project-Subtitle</span>
+        <span class="logo-badge">Beta</span>
+    </div>
+    <div class="nav-steps">
+        <div class="step" id="step-1">
+            <span class="step-num">1</span>
+            <span class="step-label">Upload</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-2">
+            <span class="step-num">2</span>
+            <span class="step-label">Langues</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" id="step-3">
+            <span class="step-num">3</span>
+            <span class="step-label">Résultat</span>
+        </div>
+        <div class="step-line"></div>
+    </div>
+  </nav>
+  <main class="main">
+    <!-- Upload + choix des langues -->
+    <section id="page-upload">
+        <h1>Importer une vidéo</h1>
+        <div class="upload-zone">
+            <input type="file" id="myfile" name="myfile" hidden>
+            <p>Glissez votre fichier ou cliquez pour parcourir</p>
+            <button type="button" class="primary-btn">cliquez</button>
+        </div>
+        <div class="lang-section">
+            <h2>Langues</h2>
+            <div class="lang-grid">
+                <div class="lang-block">
+                    <label for="langue-source">Langue source</label>
+                    <select id="langue-source">
+                        <option value="anglais">Anglais</option>
+                        <option value="français">Français</option>
+                        <option value="chinois">Chinois</option>
+                        <option value="espagnol">Espagnol</option>
+                        <option value="allemand">Allemand</option>
+                    </select>
+                </div>
+                <div class="lang-arrow">-></div>
+                <div class="lang-block">
+                    <label for="langue-cible">Langue cible</label>
+                    <select id="langue-cible">
+                        <option value="anglais">Anglais</option>
+                        <option value="français">Français</option>
+                        <option value="chinois">Chinois</option>
+                        <option value="espagnol">Espagnol</option>
+                        <option value="allemand">Allemand</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="primary-btn">Lancer la transcription et la traduction</button>
+    </section>
+    <!-- Traitement en cours -->
+    <section id="page-processing">
+        <div class="processing-card">
+            <div class="spinner"></div>
+            <h2>Traitement en cours…</h2>
+            <p id="processing-msg">Transcription audio…</p>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar"></div>
+            </div>
+            <p id="progress-pct">0%</p>
+        </div>
+    </section>
+
+    <!-- Résultats -->
+    <section id="page-result">
+
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
