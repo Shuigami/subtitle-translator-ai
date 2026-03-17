@@ -55,13 +55,17 @@ def extract_audio_from_video(
 
 	destination.parent.mkdir(parents=True, exist_ok=True)
 
+	encoder = audio_codec
+	if audio_codec.lower() == "wav":
+		encoder = "pcm_s16le"
+
 	command = [
 		"ffmpeg",
 		"-i",
 		str(source),
 		"-vn",
 		"-acodec",
-		audio_codec,
+		encoder,
 		"-y" if overwrite else "-n",
 		str(destination),
 	]
@@ -81,9 +85,9 @@ def extract_audio_from_video(
 
 
 def main() -> int:
-	sample_video = Path("vendredi.mp4")
+	sample_video = Path("cyprien.mp4")
 	if not sample_video.exists():
-		print("Place a video file named 'vendredi.mp4' next to this script to test it.")
+		print(f"Place a video file named '{sample_video.name}' next to this script to test it.")
 		return 1
 
 	try:
