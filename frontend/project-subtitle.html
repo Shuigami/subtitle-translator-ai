@@ -81,7 +81,38 @@
     </section>
     <!-- Résultats -->
     <section id="page-result">
-
+        <div class="result-header">
+            <button type="button" id="export-srt-btn">Exporter .srt</button>
+            <button type="button" id="new-btn">Nouvelle vidéo</button>
+        </div>
+        <div class="result-layout">
+            <div class="player-card">
+                <div class="video-wrap">
+                    <video id="video-player"></video>
+                    <div class="subtitle-overplay">
+                        <p id="sub-orig">Texte original</p>
+                        <p id="sub-trans">Texte transcription</p>
+                    </div>
+                </div>
+                <div class="player-controls">
+                    <button type="button" id="play-pause-btn">></button>
+                    <span id="time-current">0:00</span>
+                    <div class="seek-track">
+                        <div class="seek-fill">
+                            <span id="time-total">0:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="transipt-card">
+                <div class="transipt-toolbar">
+                    <button type="button" class="tab">Bilingue</button>
+                    <button type="button" class="tab">Original</button>
+                    <button type="button" class="tab">Traduit</button>
+                </div>
+                <div id="segments-list"></div>
+            </div>
+        </div>
     </section>
   </main>
   <script src="app.js"></script>
