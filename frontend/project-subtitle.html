@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Subtitle</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style2.css" />
 </head>
 <body>
   <nav class="navbar">
@@ -27,7 +27,6 @@
             <span class="step-num">3</span>
             <span class="step-label">Résultat</span>
         </div>
-        <div class="step-line"></div>
     </div>
   </nav>
   <main class="main">
@@ -35,9 +34,10 @@
     <section id="page-upload">
         <h1>Importer une vidéo</h1>
         <div class="upload-zone">
+            <div class="upload-icone">🎬</div>
             <input type="file" id="myfile" name="myfile" hidden>
-            <p>Glissez votre fichier ou cliquez pour parcourir</p>
-            <button type="button" class="primary-btn">cliquez</button>
+            <p class="upload-hint">Glissez votre fichier ou cliquez pour parcourir</p>
+            <button type="button" class="upload-btn">cliquez</button>
         </div>
         <div class="lang-section">
             <h2>Langues</h2>
@@ -52,7 +52,7 @@
                         <option value="allemand">Allemand</option>
                     </select>
                 </div>
-                <div class="lang-arrow">-></div>
+                <div class="lang-arrow">→</div>
                 <div class="lang-block">
                     <label for="langue-cible">Langue cible</label>
                     <select id="langue-cible">
@@ -81,15 +81,15 @@
     </section>
     <!-- Résultats -->
     <section id="page-result">
-        <div class="result-header">
-            <button type="button" id="export-srt-btn">Exporter .srt</button>
-            <button type="button" id="new-btn">Nouvelle vidéo</button>
+        <div class="result-actions">
+            <button type="button" class="icon-btn">Exporter .srt</button>
+            <button type="button" class="icon-btn">Nouvelle vidéo</button>
         </div>
         <div class="result-layout">
             <div class="player-card">
                 <div class="video-wrap">
                     <video id="video-player"></video>
-                    <div class="subtitle-overplay">
+                    <div class="subtitle-overlay">
                         <p id="sub-orig">Texte original</p>
                         <p id="sub-trans">Texte transcription</p>
                     </div>
@@ -98,14 +98,13 @@
                     <button type="button" id="play-pause-btn">></button>
                     <span id="time-current">0:00</span>
                     <div class="seek-track">
-                        <div class="seek-fill">
-                            <span id="time-total">0:00</span>
-                        </div>
+                        <div class="seek-fill"></div>
                     </div>
+                    <span id="time-total">0:00</span>
                 </div>
             </div>
-            <div class="transipt-card">
-                <div class="transipt-toolbar">
+            <div class="transcript-card">
+                <div class="transcript-toolbar">
                     <button type="button" class="tab">Bilingue</button>
                     <button type="button" class="tab">Original</button>
                     <button type="button" class="tab">Traduit</button>
