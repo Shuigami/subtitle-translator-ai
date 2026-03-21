@@ -10,7 +10,7 @@
 ## Répartition des tâches 
 - Flavien Baron : 
 - Ewan Schwaller :
-- Thomas Gourjault : 
+- Thomas Gourjault : Backend / pipeline
 - Laure Warlop : Interface utilisateur
 
 ## Interface utilisateur

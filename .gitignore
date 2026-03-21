@@ -1,2 +1,16 @@
 *.mp3
 *.mp4
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Data
+uploads/
+data/
+*.wav
+
+# OS
+.DS_Store
+Thumbs.db
