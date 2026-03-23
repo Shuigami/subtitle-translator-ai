@@ -38,13 +38,6 @@ mettreAJourEtapes(1);
 // Upload 
 let fichierSelectionne = null;
 
-fileInput.addEventListener('change', function() {
-    if (fileInput.files[0]) {
-        fichierSelectionne = fileInput.files[0];
-        console.log('Fichier sélectionné : ' + fichierSelectionne.name);
-    }
-});
-
 uploadZone.addEventListener('click', function() {
     fileInput.click();
 });
@@ -88,9 +81,18 @@ async function appelAPI() {
         }
 
         const data = await response.json();
+        console.log(data);
         segments.length = 0;
+        // data.segments.forEach(function(seg) {
+        //     segments.push(seg);
+        // });
         data.segments.forEach(function(seg) {
-            segments.push(seg);
+            segments.push({
+                start: seg.start,
+                end: seg.end,
+                original: seg.text,
+                translated: seg.text
+            });
         });
 
         afficherResultat();
@@ -232,6 +234,7 @@ newBtn.addEventListener('click', function() {
     fileInput.value = '';
     progressBar.style.width = '0%';
     progressPct.textContent = '0%';
+    document.getElementById('file-info').style.display = 'none';
     afficherPage('upload');
     mettreAJourEtapes(1);
 });
@@ -271,6 +274,20 @@ videoPlayer.addEventListener('timeupdate', function() {
     const pct = (videoPlayer.currentTime / videoPlayer.duration) * 100;
     seekFill.style.width = pct + '%';
     timeCurrent.textContent = formaterTemps(videoPlayer.currentTime);
+
+    // Synchronisation des sous-titres
+    const temps = videoPlayer.currentTime;
+    const segActuel = segments.find(function(seg) {
+        return temps >= seg.start && temps < seg.end;
+    });
+
+    if (segActuel) {
+        document.getElementById('sub-orig').textContent = segActuel.original;
+        document.getElementById('sub-trans').textContent = segActuel.translated;
+    } else {
+        document.getElementById('sub-orig').textContent = '';
+        document.getElementById('sub-trans').textContent = '';
+    }
 });
 
 videoPlayer.addEventListener('loadedmetadata', function() {
@@ -281,4 +298,24 @@ seekTrack.addEventListener('click', function(e) {
     const rect = seekTrack.getBoundingClientRect();
     const pct = (e.clientX - rect.left) / rect.width;
     videoPlayer.currentTime = pct * videoPlayer.duration;
+});
+
+// détecte le fichier
+// fileInput.addEventListener('change', function() {
+//     if (fileInput.files[0]) {
+//         fichierSelectionne = fileInput.files[0];
+//         document.getElementById('file-name').textContent = '🎬 ' + fichierSelectionne.name;
+//         document.getElementById('file-info').style.display = 'block';
+//     }
+// });
+fileInput.addEventListener('change', function() {
+    if (fileInput.files[0]) {
+        fichierSelectionne = fileInput.files[0];
+        const fileNameEl = document.getElementById('file-name');
+        const fileInfoEl = document.getElementById('file-info');
+        console.log('file-name:', fileNameEl);
+        console.log('file-info:', fileInfoEl);
+        if (fileNameEl) fileNameEl.textContent = '🎬 ' + fichierSelectionne.name;
+        if (fileInfoEl) fileInfoEl.style.display = 'block';
+    }
 });

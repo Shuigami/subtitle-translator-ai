@@ -560,3 +560,15 @@ select:focus {
     font-size: 12px;
     color: var(--couleur-accent);
 }
+
+
+.file-info {
+    padding: 10px 14px;
+    background: var(--couleur-accent-clair);
+    border: 1px solid var(--couleur-bordure-md);
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--couleur-accent);
+    font-weight: 500;
+}

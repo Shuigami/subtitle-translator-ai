@@ -39,6 +39,9 @@
             <p class="upload-hint">Glissez votre fichier ou cliquez pour parcourir</p>
             <button type="button" class="upload-btn">cliquez</button>
         </div>
+        <div class="file-info" id="file-info" style="display:none">
+            <p id="file-name">aucun fichier sélectionné</p>
+        </div>
         <div class="lang-section">
             <h2>Langues</h2>
             <div class="lang-grid">
@@ -90,8 +93,8 @@
                 <div class="video-wrap">
                     <video id="video-player"></video>
                     <div class="subtitle-overlay">
-                        <p id="sub-orig">Texte original</p>
-                        <p id="sub-trans">Texte transcription</p>
+                        <p id="sub-orig"></p>
+                        <p id="sub-trans"></p>
                     </div>
                 </div>
                 <div class="player-controls">
