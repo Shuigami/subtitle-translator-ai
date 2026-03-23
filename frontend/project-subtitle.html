@@ -33,7 +33,7 @@
     <!-- Upload + choix des langues -->
     <section id="page-upload">
         <h1>Importer une vidéo</h1>
-        <div class="upload-zone">
+        <div class="upload-zone" id="upload-zone">
             <div class="upload-icone">🎬</div>
             <input type="file" id="myfile" name="myfile" hidden>
             <p class="upload-hint">Glissez votre fichier ou cliquez pour parcourir</p>
@@ -65,7 +65,7 @@
                 </div>
             </div>
         </div>
-        <button type="button" class="primary-btn">Lancer la transcription et la traduction</button>
+        <button type="button" class="primary-btn" id="launch-btn">Lancer la transcription et la traduction</button>
     </section>
     <!-- Traitement en cours -->
     <section id="page-processing">
@@ -74,7 +74,7 @@
             <h2>Traitement en cours…</h2>
             <p id="processing-msg">Transcription audio…</p>
             <div class="progress-bar-wrap">
-                <div class="progress-bar"></div>
+                <div class="progress-bar" id="progress-bar"></div>
             </div>
             <p id="progress-pct">0%</p>
         </div>
@@ -82,8 +82,8 @@
     <!-- Résultats -->
     <section id="page-result">
         <div class="result-actions">
-            <button type="button" class="icon-btn">Exporter .srt</button>
-            <button type="button" class="icon-btn">Nouvelle vidéo</button>
+            <button type="button" class="icon-btn" id="export-srt-btn">Exporter .srt</button>
+            <button type="button" class="icon-btn" id="new-btn">Nouvelle vidéo</button>
         </div>
         <div class="result-layout">
             <div class="player-card">

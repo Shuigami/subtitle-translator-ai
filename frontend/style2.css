@@ -531,3 +531,32 @@ select:focus {
     max-height: 360px;
     overflow-y: auto;
 }
+
+.segment {
+    display: flex;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--couleur-bordure);
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.segment:hover { background: var(--couleur-fond); }
+
+.seg-time {
+    font-size: 11px;
+    color: var(--couleur-texte-3);
+    min-width: 36px;
+    padding-top: 2px;
+}
+
+.seg-orig {
+    font-size: 13px;
+    color: var(--couleur-texte);
+    margin-bottom: 3px;
+}
+
+.seg-trans {
+    font-size: 12px;
+    color: var(--couleur-accent);
+}
