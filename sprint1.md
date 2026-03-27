@@ -42,13 +42,13 @@ Ce que j'ai appris :
 ## Partie extract_audio et speech_to_text
 J'ai développé le module d'extraction audio pour isoler la piste sonore des vidéos uploadées et la convertir dans un format exploitable par le moteur de transcription.
 Ensuite, j'ai mis en place l'étape speech_to_text pour transformer l'audio en segments textuels horodatés, afin de préparer la génération des sous-titres.
-J'ai testé sur plusieurs extraits vidéo afin de vérifier la qualitné de la transcription et la cohérence des timestamps.
+J'ai testé sur plusieurs extraits vidéo afin de vérifier la qualité de la transcription et la cohérence des timestamps.
 
 ### Planification pour le sprint suivant
 
 - Détection automatique de la langue initiale
 - Pouvoir gérer d'autres langues que le français et l'anglais
-- Ajouter un champ qui conserve le texte initial avant traduction
+- Ajouter un champ qui conserve le texte initial avant traduction dans le json
 
 ### Bilan
 Ce qui marchait bien :
@@ -56,11 +56,8 @@ Ce qui marchait bien :
 - La transcription fournit des segments exploitables pour le sous-titrage
 Ce qui était plus dur :
 - Gérer les différences de qualité audio entre les vidéos
-- Ajuster les paramètres pour obtenir de bons timestamps
 Ce que j'ai appris :
-- Structurer un pipeline de traitement audio de bout en bout
-- Mieux comprendre les limites d'un modèle speech_to_text selon le contexte sonore
-- Déboguer les échanges de données entre scripts de traitement et API
+- Mieux comprendre les limites d'un modèle speech_to_text selon le contexte sonore (c'est plus complique si il y a de la music en fond ou si la prononciation est écorché).
 
 ## Partie Traduction
 J'ai implémenté le module de traduction en utilisant les modèles `MarianMT` de Hugging Face. Contrairement à une traduction de texte brut, j'ai conçu le module pour qu'il traite des segments (dictionnaires contenant le texte et les timestamps), ce qui permet de traduire tout en conservant la synchronisation temporelle nécessaire pour les sous-titres.
