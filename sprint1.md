@@ -42,7 +42,7 @@ Ce que j'ai appris :
 ## Partie extract_audio et speech_to_text
 J'ai développé le module d'extraction audio pour isoler la piste sonore des vidéos uploadées et la convertir dans un format exploitable par le moteur de transcription.
 Ensuite, j'ai mis en place l'étape speech_to_text pour transformer l'audio en segments textuels horodatés, afin de préparer la génération des sous-titres.
-J'ai testé sur plusieurs extraits vidéo afin de vérifier la qualité de la transcription et la cohérence des timestamps.
+J'ai testé sur plusieurs extraits vidéo afin de vérifier la qualitné de la transcription et la cohérence des timestamps.
 
 ### Planification pour le sprint suivant
 
@@ -61,6 +61,26 @@ Ce que j'ai appris :
 - Structurer un pipeline de traitement audio de bout en bout
 - Mieux comprendre les limites d'un modèle speech_to_text selon le contexte sonore
 - Déboguer les échanges de données entre scripts de traitement et API
+
+## Partie Traduction
+J'ai implémenté le module de traduction en utilisant les modèles `MarianMT` de Hugging Face. Contrairement à une traduction de texte brut, j'ai conçu le module pour qu'il traite des segments (dictionnaires contenant le texte et les timestamps), ce qui permet de traduire tout en conservant la synchronisation temporelle nécessaire pour les sous-titres.
+Le script `translate.py` est déjà intégré au pipeline global et permet de traduire du français vers l'anglais (extensible à d'autres langues).
+
+### Planification pour le sprint suivant
+
+- **Sprint 2** : Implémenter la traduction segment par segment de manière plus robuste et optimiser le chargement des modèles.
+- **Sprint 3** : Ajouter le support pour de multiples langues cibles et améliorer la gestion des erreurs si un modèle n'est pas disponible.
+
+### Bilan
+Ce qui marchait bien :
+- L'utilisation de `MarianMT` permet une traduction hors-ligne rapide.
+- La structure de données (segments) est compatible avec ce que renvoie Whisper.
+Ce qui était plus dur :
+- Gérer l'installation des dépendances (`transformers`, `torch`, `sentencepiece`).
+- Maintenir la cohérence du texte sur des segments très courts.
+Ce que j'ai appris :
+- Manipulation des modèles de Deep Learning via la bibliothèque Transformers.
+- Gestion du batching pour accélérer le traitement.
 
 
 
