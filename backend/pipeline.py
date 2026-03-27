@@ -18,6 +18,8 @@ def process_video(video_path: str, target_language: str = "en"):
         source_language="fr"
     )
 
+    print(translated_segments[:2])
+
     print("Pipeline finished")
 
     return {
