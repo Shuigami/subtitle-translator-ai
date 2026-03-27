@@ -39,5 +39,29 @@ Ce que j'ai appris :
 - Faire des appels API avec fetch en JavaScript
 - Travailler en équipe avec un backend développé par d'autres
 
+## Partie extract_audio et speech_to_text
+J'ai développé le module d'extraction audio pour isoler la piste sonore des vidéos uploadées et la convertir dans un format exploitable par le moteur de transcription.
+Ensuite, j'ai mis en place l'étape speech_to_text pour transformer l'audio en segments textuels horodatés, afin de préparer la génération des sous-titres.
+J'ai testé sur plusieurs extraits vidéo afin de vérifier la qualité de la transcription et la cohérence des timestamps.
+
+### Planification pour le sprint suivant
+
+- Détection automatique de la langue initiale
+- Pouvoir gérer d'autres langues que le français et l'anglais
+- Ajouter un champ qui conserve le texte initial avant traduction
+
+### Bilan
+Ce qui marchait bien :
+- L'extraction audio fonctionne sur les formats testés
+- La transcription fournit des segments exploitables pour le sous-titrage
+Ce qui était plus dur :
+- Gérer les différences de qualité audio entre les vidéos
+- Ajuster les paramètres pour obtenir de bons timestamps
+Ce que j'ai appris :
+- Structurer un pipeline de traitement audio de bout en bout
+- Mieux comprendre les limites d'un modèle speech_to_text selon le contexte sonore
+- Déboguer les échanges de données entre scripts de traitement et API
+
+
 
 
