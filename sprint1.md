@@ -79,6 +79,37 @@ Ce que j'ai appris :
 - Manipulation des modèles de Deep Learning via la bibliothèque Transformers.
 - Gestion du batching pour accélérer le traitement.
 
+## Partie Backend / Pipeline
 
+Dans le cadre du sprint 1, mon rôle a été de mettre en place la logique backend du projet et de connecter les différents modules développés par l’équipe. J’ai créé un backend avec FastAPI permettant de recevoir une vidéo envoyée depuis l’interface web grâce à un endpoint `POST /process-video`.
+
+Le backend sauvegarde le fichier vidéo envoyé, lance l’extraction audio, appelle ensuite le module de transcription, puis le module de traduction. L’objectif du sprint 1 était d’obtenir un pipeline minimal fonctionnel allant de la vidéo jusqu’au texte traduit exploitable par l’interface.
+
+J’ai également utilisé Swagger pour tester l’API et vérifier le bon fonctionnement du traitement de bout en bout. Cette étape m’a permis de valider l’intégration entre les différents composants du projet et de détecter plusieurs problèmes liés à l’environnement technique.
+
+### Planification pour le sprint suivant
+
+- Corriger la structure des segments retournés afin de conserver à la fois le texte original et le texte traduit
+- Générer automatiquement un fichier `.srt` côté backend
+- Ajouter le passage dynamique de la langue cible depuis le frontend
+- Améliorer la gestion des erreurs et la robustesse du pipeline
+
+### Bilan
+
+Ce qui marchait bien :
+- Le backend FastAPI fonctionne et permet de lancer le pipeline complet
+- L’API communique correctement avec le frontend
+- Les tests via Swagger ont permis de valider le traitement de bout en bout
+
+Ce qui était plus dur :
+- Comprendre le fonctionnement de Git et du travail sur branche
+- Gérer les dépendances nécessaires au pipeline (`ffmpeg`, `openai-whisper`, `sentencepiece`, `transformers`)
+- Comprendre et corriger les erreurs d’intégration entre backend et frontend
+
+Ce que j’ai appris :
+- Créer une API backend simple avec FastAPI
+- Orchestrer plusieurs modules IA dans un pipeline unique
+- Tester une API avec Swagger
+- Travailler en équipe avec Git/GitHub sur une branche dédiée
 
 
