@@ -121,7 +121,7 @@ def translate_segments(
 
 	translated_segments = [segment.copy() for segment in cleaned_segments]
 	for index, translated_text in zip(segment_indexes_to_translate, translated_texts, strict=True):
-		translated_segments[index]["text"] = str(translated_text)
+		translated_segments[index]["translated_text"] = str(translated_text)
 
 	return translated_segments
 
