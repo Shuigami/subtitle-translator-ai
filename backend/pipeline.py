@@ -1,3 +1,5 @@
+import os
+from backend.srt_utils import generate_srt
 from extract_audio import extract_audio_from_video
 from speech_to_text import transcribe_wav_with_whisper
 from translate import translate_segments
@@ -20,8 +22,14 @@ def process_video(video_path: str, target_language: str = "en"):
 
     print(translated_segments[:2])
 
+    # Génération du fichier .srt
+    base_name = os.path.splitext(os.path.basename(video_path))[0]
+    srt_path = os.path.join("outputs", f"{base_name}_{target_language}.srt")
+    generate_srt(translated_segments, srt_path)
+
     print("Pipeline finished")
 
     return {
-        "segments": translated_segments
+        "segments": translated_segments,
+        "srt_path": srt_path
     }

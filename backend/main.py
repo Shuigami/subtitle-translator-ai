@@ -1,4 +1,4 @@
-from fastapi import FastAPI, UploadFile, File
+from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 import shutil
@@ -21,7 +21,10 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 
 @app.post("/process-video")
-async def process(video: UploadFile = File(...)):
+async def process(
+    video: UploadFile = File(...),
+    target_language: str = Form("en")
+):
 
     video_path = os.path.join(UPLOAD_FOLDER, video.filename)
 
@@ -32,7 +35,7 @@ async def process(video: UploadFile = File(...)):
     print(f"Video saved at {video_path}")
 
     # run pipeline
-    result = process_video(video_path)
+    result = process_video(video_path, target_language=target_language)
 
     return result
 

@@ -69,9 +69,12 @@ async function appelAPI() {
         const formData = new FormData();
         formData.append('video', fichierSelectionne);
 
+        const targetLanguage = document.getElementById('langue-cible').value;
+        formData.append('target_language', targetLanguage);
+
         processingMsg.textContent = 'Envoi de la vidéo au serveur...';
 
-        const response = await fetch('http://localhost:8000/process-video', {
+        const response = await fetch('/process-video', {
             method: 'POST',
             body: formData
         });
@@ -91,7 +94,7 @@ async function appelAPI() {
                 start: seg.start,
                 end: seg.end,
                 original: seg.text,
-                translated: seg.text
+                translated: seg.translated_text ?? seg.text
             });
         });
 
