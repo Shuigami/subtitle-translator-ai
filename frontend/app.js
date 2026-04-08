@@ -60,7 +60,7 @@ uploadZone.addEventListener('drop', function(e) {
     const fichier = e.dataTransfer.files[0];
     if (fichier && fichier.type.startsWith('video/')) {
         fichierSelectionne = fichier;
-        console.log('Fichier déposé : ' + fichierSelectionne.name);
+        // console.log('Fichier déposé : ' + fichierSelectionne.name);
     }
 });
 
@@ -68,6 +68,7 @@ async function appelAPI() {
     try {
         const formData = new FormData();
         formData.append('video', fichierSelectionne);
+        formData.append('target_language', document.getElementById('langue-cible').value);
 
         processingMsg.textContent = 'Envoi de la vidéo au serveur...';
 
@@ -81,7 +82,7 @@ async function appelAPI() {
         }
 
         const data = await response.json();
-        console.log(data);
+        // console.log(data);
         segments.length = 0;
         // data.segments.forEach(function(seg) {
         //     segments.push(seg);
