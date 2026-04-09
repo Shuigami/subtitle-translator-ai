@@ -82,7 +82,7 @@ def translate_segments(
 	if batch_size <= 0:
 		raise ValueError("batch_size must be greater than 0.")
 
-	source_code = _normalize_language_code(source_language)
+	source_code = segment.get("language", source_language)
 	target_code = _normalize_language_code(target_language)
 
 	if source_code == "auto":

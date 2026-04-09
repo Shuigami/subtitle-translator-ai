@@ -2,11 +2,22 @@ from pathlib import Path
 from importlib import import_module
 
 
+def _detect_language_with_whisper(model, whisper_module, audio_path: Path) -> str:
+	"""Detect the spoken language in an audio file with Whisper."""
+	audio = whisper_module.load_audio(str(audio_path))
+	audio = whisper_module.pad_or_trim(audio)
+	mel = whisper_module.log_mel_spectrogram(audio).to(model.device)
+	_, probabilities = model.detect_language(mel)
+	return str(max(probabilities, key=probabilities.get))
+
+
 def transcribe_wav_with_whisper(
 	wav_file: str | Path,
 	model_size: str = "small",
 	language: str | None = None,
-) -> list[dict[str, float | str]]:
+	*,
+	auto_detect_language: bool = True,
+) -> dict[str, str | list[dict[str, float | str]]]:
 	"""Transcribe a .wav file and return structured Whisper segments."""
 	audio_path = Path(wav_file)
 
@@ -19,12 +30,18 @@ def transcribe_wav_with_whisper(
 		whisper = import_module("whisper")
 	except ModuleNotFoundError as exc:
 		raise ModuleNotFoundError(
-			"Whisper is not installed. Install it with: pip install openai-whisper"
+			"Whisper is not installed.r"
 		) from exc
 
 	model = whisper.load_model(model_size)
-	result = model.transcribe(str(audio_path), language=language)
+	resolved_language = language
+
+	if resolved_language is None and auto_detect_language:
+		resolved_language = _detect_language_with_whisper(model, whisper, audio_path)
+
+	result = model.transcribe(str(audio_path), language=resolved_language)
 	raw_segments = result.get("segments", [])
+	detected_language = str(result.get("language") or resolved_language or "unknown")
 
 	segments: list[dict[str, float | str]] = []
 	for segment in raw_segments:
@@ -36,12 +53,16 @@ def transcribe_wav_with_whisper(
 				"start": round(float(segment.get("start", 0.0)), 1),
 				"end": round(float(segment.get("end", 0.0)), 1),
 				"text": text,
+				"original_text": text,
 			}
 		)
 
-	return segments
+	return {
+		"language": detected_language,
+		"segments": segments,
+	}
 
 
 if __name__ == "__main__":
-	transcription = transcribe_wav_with_whisper("corbeau.wav", model_size="small", language="fr")
+	transcription = transcribe_wav_with_whisper("corbeau.wav", model_size="small")
 	print(transcription)
