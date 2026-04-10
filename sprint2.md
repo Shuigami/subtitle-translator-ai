@@ -22,20 +22,6 @@ Par rapport au sprint 1, j'ai apporté les améliorations suivantes :
 - Détection automatique de la langue source — le sélecteur de langue source a été retiré de l'interface car Whisper détecte maintenant la langue automatiquement
 - Correction d'un bug dans translate.py et pipeline.py pour que le pipeline complet fonctionne
 
-### Planification pour la fin du projet
-- Afficher le nom du fichier et la langue détectée dans la page résultat
-- Surligner automatiquement le segment courant dans la liste 
-  pendant la lecture de la vidéo
-- Permettre de cliquer sur un segment pour sauter à ce moment 
-  dans la vidéo
-- Améliorer l'indicateur de chargement avec les vraies étapes 
-  du pipeline en temps réel
-- Ajouter un bouton plein écran au lecteur vidéo
-- Afficher la durée totale et le nombre de segments dans 
-  la page résultat
-- Limiter les langues disponibles aux langues supportées 
-  par le backend
-
 ### Bilan
 Ce qui a bien marché :
 - L'affichage bilingue fonctionne correctement avec le texte original en blanc et la traduction en violet
