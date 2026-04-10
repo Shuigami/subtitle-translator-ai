@@ -82,16 +82,24 @@ async function appelAPI() {
         }
 
         const data = await response.json();
-        // console.log(data);
+        console.log(data);
         segments.length = 0;
         // data.segments.forEach(function(seg) {
         //     segments.push(seg);
+        // });
+        // data.segments.forEach(function(seg) {
+        //     segments.push({
+        //         start: seg.start,
+        //         end: seg.end,
+        //         original: seg.text,
+        //         translated: seg.text
+        //     });
         // });
         data.segments.forEach(function(seg) {
             segments.push({
                 start: seg.start,
                 end: seg.end,
-                original: seg.text,
+                original: seg.original_text,
                 translated: seg.text
             });
         });

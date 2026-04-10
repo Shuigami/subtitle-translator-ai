@@ -82,7 +82,8 @@ def translate_segments(
 	if batch_size <= 0:
 		raise ValueError("batch_size must be greater than 0.")
 
-	source_code = segment.get("language", source_language)
+	# source_code = segment.get("language", source_language)
+	source_code = _normalize_language_code(source_language)
 	target_code = _normalize_language_code(target_language)
 
 	if source_code == "auto":
@@ -119,8 +120,12 @@ def translate_segments(
 		batch_size=batch_size,
 	)
 
+	# translated_segments = [segment.copy() for segment in cleaned_segments]
+	# for index, translated_text in zip(segment_indexes_to_translate, translated_texts, strict=True):
+	# 	translated_segments[index]["text"] = str(translated_text)
 	translated_segments = [segment.copy() for segment in cleaned_segments]
 	for index, translated_text in zip(segment_indexes_to_translate, translated_texts, strict=True):
+		translated_segments[index]["original_text"] = translated_segments[index]["text"]
 		translated_segments[index]["text"] = str(translated_text)
 
 	return translated_segments
