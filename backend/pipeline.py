@@ -15,15 +15,9 @@ def process_video(video_path: str, target_language: str = "en"):
     detected_language = result["language"]
 
     print("Step 3: Translating...")
-    # translated_segments = translate_segments(
-    #     segments,
-    #     target_language=target_language,
-    #     source_language="fr"
-    # )
     translated_segments = translate_segments(
-        segments,
-        target_language=target_language,
-        source_language=detected_language
+        result,
+        target_language=target_language
     )
 
     print("Pipeline finished")
