@@ -37,6 +37,7 @@ mettreAJourEtapes(1);
 
 // Upload 
 let fichierSelectionne = null;
+let backendDownloadUrl = null;
 
 uploadZone.addEventListener('click', function() {
     fileInput.click();
@@ -85,6 +86,9 @@ async function appelAPI() {
 
         const data = await response.json();
         console.log(data);
+
+        backendDownloadUrl = data.download_url ?? null;
+
         segments.length = 0;
         // data.segments.forEach(function(seg) {
         //     segments.push(seg);
@@ -200,21 +204,13 @@ function formaterTemps(secondes) {
 const exportBtn = document.getElementById('export-srt-btn');
 
 exportBtn.addEventListener('click', function() {
-    let contenu = '';
-    segments.forEach(function(seg, idx) {
-        contenu += (idx + 1) + '\n';
-        contenu += toSRTTemps(seg.start) + ' --> ' + toSRTTemps(seg.end) + '\n';
-        contenu += seg.original + '\n';
-        contenu += seg.translated + '\n\n';
-    });
-
-    const blob = new Blob([contenu], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'sous-titres.srt';
-    a.click();
-    URL.revokeObjectURL(url);
+    if (backendDownloadUrl) {
+        const a = document.createElement('a');
+        a.href = backendDownloadUrl;
+        a.click();
+    } else {
+        alert("Aucun fichier .srt backend disponible pour le moment.");
+    }
 });
 
 function toSRTTemps(secondes) {
@@ -234,6 +230,7 @@ const newBtn = document.getElementById('new-btn');
 
 newBtn.addEventListener('click', function() {
     fichierSelectionne = null;
+    backendDownloadUrl = null;
     fileInput.value = '';
     progressBar.style.width = '0%';
     progressPct.textContent = '0%';
