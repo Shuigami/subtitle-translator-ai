@@ -15,6 +15,11 @@ Pour pouvoir naviguer entre les pages, upload un fichier, simuler le pipeline, l
 Pour que tout fonctionne correctement, j'ai lié avec le backend via l'API `Post /process-video`
 J'ai tester avec une vidéo MP4.
 
+## Lancement du serveur
+```Bash
+uvicorn backend.main:app --reload 
+```
+
 ### Captures d'écrans
 
 ![](interface-upload.png){width=50%}
@@ -24,7 +29,6 @@ J'ai tester avec une vidéo MP4.
 ![](interface-resultat.png){width=50%}
 
 ### Planification pour le sprint suivant
-
 - Détecter automatiquement la langue original du fichier
 - Afficher texte original et traduit
 - Mettre à jour le mapping des champs du choix de sélection des langues

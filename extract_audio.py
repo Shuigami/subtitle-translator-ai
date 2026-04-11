@@ -9,7 +9,6 @@ from pathlib import Path
 def extract_audio_from_video(
 	video_path: str | Path,
 	output_audio_path: str | Path | None = None,
-	*,
 	overwrite: bool = False,
 	audio_codec: str = "wav",
 ) -> Path:
@@ -18,29 +17,13 @@ def extract_audio_from_video(
 	Args:
 		video_path: Path to the source video file.
 		output_audio_path: Optional path for the extracted audio file.
-			If omitted, the audio file is created next to the video.
 		overwrite: Whether to overwrite an existing output file.
-		audio_codec: Output audio format handled by ffmpeg, for example
-			"mp3", "wav" or "flac".
-
-	Returns:
-		Path to the extracted audio file.
-
-	Raises:
-		FileNotFoundError: If the input video does not exist.
-		FileExistsError: If the output file already exists and overwrite is False.
-		RuntimeError: If ffmpeg is not installed or extraction fails.
+		audio_codec: "wav" only for now.
 	"""
 
 	source = Path(video_path).expanduser().resolve()
 	if not source.exists():
 		raise FileNotFoundError(f"Video file not found: {source}")
-
-	if shutil.which("ffmpeg") is None:
-		raise RuntimeError(
-			"ffmpeg is not installed or not available in PATH. "
-			"Install it before extracting audio."
-		)
 
 	if output_audio_path is None:
 		destination = source.with_suffix(f".{audio_codec}")
@@ -50,7 +33,6 @@ def extract_audio_from_video(
 	if destination.exists() and not overwrite:
 		raise FileExistsError(
 			f"Output file already exists: {destination}. "
-			"Use overwrite=True to replace it."
 		)
 
 	destination.parent.mkdir(parents=True, exist_ok=True)
@@ -58,6 +40,7 @@ def extract_audio_from_video(
 	encoder = audio_codec
 	if audio_codec.lower() == "wav":
 		encoder = "pcm_s16le"
+	#on pourra ajouter ici si on veut accepter d'autre format
 
 	command = [
 		"ffmpeg",
@@ -85,7 +68,7 @@ def extract_audio_from_video(
 
 
 def main() -> int:
-	sample_video = Path("cyprien.mp4")
+	sample_video = Path("corbeau.mp4")
 	if not sample_video.exists():
 		print(f"Place a video file named '{sample_video.name}' next to this script to test it.")
 		return 1
