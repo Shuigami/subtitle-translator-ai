@@ -75,3 +75,39 @@ Ce qui marchait bien :
 
 Ce que j'ai appris :  
 - L’importance de conserver les données brutes pour garantir la traçabilité et améliorer le résultat final
+
+## Partie Backend / Pipeline
+
+Dans le cadre du sprint 2, mon rôle a été de faire évoluer le backend afin de rendre le pipeline plus complet, plus cohérent avec l’interface, et plus exploitable pour la génération de sous-titres. J’ai poursuivi le développement du backend FastAPI en me concentrant sur l’orchestration du traitement entre les différents modules du projet.
+
+### Travail réalisé
+
+- Mise à jour de l’API `POST /process-video` pour recevoir non seulement la vidéo, mais aussi la langue cible sélectionnée depuis l’interface utilisateur.
+- Correction de l’intégration entre le backend et le frontend afin que les segments retournés conservent à la fois le texte original (`text`) et le texte traduit (`translated_text`).
+- Adaptation du pipeline pour transmettre correctement la langue cible au module de traduction.
+- Génération automatique d’un fichier `.srt` côté backend à partir des segments horodatés traduits.
+- Ajout d’un endpoint dédié au téléchargement du fichier `.srt` généré par le serveur.
+- Validation du fonctionnement du pipeline complet avec des tests réalisés à la fois depuis Swagger et depuis le vrai frontend.
+
+Le backend joue désormais un rôle central dans l’architecture du projet : il reçoit la vidéo, orchestre les étapes d’extraction audio, de transcription et de traduction, puis renvoie une réponse structurée exploitable par l’interface. Il produit également un fichier `.srt` synchronisé qui peut être téléchargé directement.
+
+### Bilan
+
+Ce qui a bien marché :
+- Le pipeline backend fonctionne maintenant de bout en bout avec l’interface web.
+- La communication entre frontend et backend est plus propre grâce à une structure JSON claire contenant le texte original et le texte traduit.
+- La génération du fichier `.srt` côté backend a été intégrée avec succès.
+- Le choix de la langue cible depuis l’interface influence correctement la traduction produite.
+
+Ce qui était plus difficile :
+- Comprendre et corriger les problèmes d’intégration entre les différents modules développés séparément par les membres de l’équipe.
+- Gérer plusieurs dépendances techniques nécessaires au pipeline (`ffmpeg`, `openai-whisper`, `transformers`, `sentencepiece`).
+- Déboguer les erreurs liées à certains modèles de traduction non disponibles selon les langues choisies.
+- Faire évoluer l’API sans casser le fonctionnement du frontend déjà en place.
+
+Ce que j’ai appris :
+- Concevoir et faire évoluer une API backend avec FastAPI dans un projet de Deep Learning.
+- Structurer un pipeline complet reliant plusieurs briques IA au sein d’une même application.
+- Générer automatiquement un fichier `.srt` synchronisé à partir de segments horodatés.
+- Mieux travailler avec Git et les branches pour intégrer mes modifications avec celles du reste de l’équipe.
+- Tester un système complet en conditions réelles via le frontend, et pas seulement avec Swagger.
