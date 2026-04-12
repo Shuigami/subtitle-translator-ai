@@ -11,6 +11,8 @@ const processingMsg = document.getElementById('processing-msg');
 const progressBar = document.getElementById('progress-bar');
 const progressPct = document.getElementById('progress-pct');
 
+let langueDetectee = 'inconnue';
+
 // Navigation
 function afficherPage(nom) {
     pageUpload.style.display = 'none';
@@ -69,12 +71,27 @@ async function appelAPI() {
     try {
         const formData = new FormData();
         formData.append('video', fichierSelectionne);
-        formData.append('target_language', document.getElementById('langue-cible').value);
+        // formData.append('target_language', document.getElementById('langue-cible').value);
 
         const targetLanguage = document.getElementById('langue-cible').value;
         formData.append('target_language', targetLanguage);
 
-        processingMsg.textContent = 'Envoi de la vidéo au serveur...';
+        // processingMsg.textContent = 'Envoi de la vidéo au serveur...';
+        const etapesReelles = [
+            { pct: 10, msg: 'Envoi de la vidéo au serveur...', delai: 0 },
+            { pct: 25, msg: 'Extraction audio...', delai: 3000 },
+            { pct: 50, msg: 'Transcription avec Whisper...', delai: 8000 },
+            { pct: 70, msg: 'Traduction des segments...', delai: 15000 },
+            { pct: 85, msg: 'Génération des sous-titres...', delai: 20000 },
+        ];
+
+        etapesReelles.forEach(function(etape) {
+            setTimeout(function() {
+                processingMsg.textContent = etape.msg;
+                progressBar.style.width = etape.pct + '%';
+                progressPct.textContent = etape.pct + '%';
+            }, etape.delai);
+        });
 
         const response = await fetch('/process-video', {
             method: 'POST',
@@ -86,22 +103,13 @@ async function appelAPI() {
         }
 
         const data = await response.json();
-        console.log(data);
+        langueDetectee = data.language || 'inconnue';
+        // console.log(data);
 
         backendDownloadUrl = data.download_url ?? null;
 
         segments.length = 0;
-        // data.segments.forEach(function(seg) {
-        //     segments.push(seg);
-        // });
-        // data.segments.forEach(function(seg) {
-        //     segments.push({
-        //         start: seg.start,
-        //         end: seg.end,
-        //         original: seg.text,
-        //         translated: seg.text
-        //     });
-        // });
+        
         data.segments.forEach(function(seg) {
             segments.push({
                 start: seg.start,
@@ -113,6 +121,7 @@ async function appelAPI() {
         });
 
         afficherResultat();
+        // console.log('segment[1]:', segments[1]);
 
     } catch (erreur) {
         console.error(erreur);
@@ -174,6 +183,10 @@ function afficherResultat() {
     if (fichierSelectionne) {
         videoPlayer.src = URL.createObjectURL(fichierSelectionne);
     }
+    // document.getElementById('stat-fichier').textContent = '🎬 ' + (fichierSelectionne ? fichierSelectionne.name : 'démonstration');
+    document.getElementById('stat-fichier').textContent = '🎬 ' + (fichierSelectionne ? fichierSelectionne.name : 'démonstration') + ' — langue détectée : ' + langueDetectee;
+    document.getElementById('stat-segments').textContent = segments.length + ' segments';
+    document.getElementById('stat-duree').textContent = formaterTemps(segments[segments.length - 1].end);
 }
 
 // Segments
@@ -181,9 +194,18 @@ const segmentsList = document.getElementById('segments-list');
 
 function afficherSegments() {
     segmentsList.innerHTML = '';
-    segments.forEach(function(seg) {
+    segments.forEach(function(seg, idx) {
         const div = document.createElement('div');
         div.className = 'segment';
+        div.dataset.idx = idx;
+
+        div.addEventListener('click', function() {
+            if (videoPlayer.src) {
+                videoPlayer.currentTime = seg.start;
+                videoPlayer.play();
+                playPauseBtn.textContent = '⏸';
+            }
+        });
 
         let contenu = '';
         if (ongletActif === 'bilingue') {
@@ -298,6 +320,17 @@ videoPlayer.addEventListener('timeupdate', function() {
         document.getElementById('sub-orig').textContent = '';
         document.getElementById('sub-trans').textContent = '';
     }
+
+    const tousLesSegments = segmentsList.querySelectorAll('.segment');
+    tousLesSegments.forEach(function(el, idx) {
+        el.classList.remove('actif');
+    });
+    tousLesSegments.forEach(function(el, idx) {
+        if (segments[idx] && temps >= segments[idx].start && temps < segments[idx].end) {
+            el.classList.add('actif');
+            el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+    });
 });
 
 videoPlayer.addEventListener('loadedmetadata', function() {
@@ -311,13 +344,6 @@ seekTrack.addEventListener('click', function(e) {
 });
 
 // détecte le fichier
-// fileInput.addEventListener('change', function() {
-//     if (fileInput.files[0]) {
-//         fichierSelectionne = fileInput.files[0];
-//         document.getElementById('file-name').textContent = '🎬 ' + fichierSelectionne.name;
-//         document.getElementById('file-info').style.display = 'block';
-//     }
-// });
 fileInput.addEventListener('change', function() {
     if (fileInput.files[0]) {
         fichierSelectionne = fileInput.files[0];
@@ -327,5 +353,14 @@ fileInput.addEventListener('change', function() {
         console.log('file-info:', fileInfoEl);
         if (fileNameEl) fileNameEl.textContent = '🎬 ' + fichierSelectionne.name;
         if (fileInfoEl) fileInfoEl.style.display = 'block';
+    }
+});
+
+const fullscreenBtn = document.getElementById('fullscreen-btn');
+
+fullscreenBtn.addEventListener('click', function() {
+    const videoWrap = document.querySelector('.video-wrap');
+    if (videoWrap.requestFullscreen) {
+        videoWrap.requestFullscreen();
     }
 });

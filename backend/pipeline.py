@@ -21,6 +21,11 @@ def process_video(video_path: str, target_language: str = "en"):
         result,
         target_language=target_language
     )
+    # translated_segments = translate_segments(
+    #     segments,
+    #     target_language=target_language,
+    #     source_language=detected_language
+    # )
 
     print(translated_segments[:2])
 
@@ -33,5 +38,6 @@ def process_video(video_path: str, target_language: str = "en"):
 
     return {
         "segments": translated_segments,
-        "srt_path": srt_path
+        "srt_path": srt_path,
+        "language": detected_language
     }

@@ -10,7 +10,6 @@
   <nav class="navbar">
     <div class="logo">
         <span>Project-Subtitle</span>
-        <span class="logo-badge">Beta</span>
     </div>
     <div class="nav-steps">
         <div class="step" id="step-1">
@@ -55,15 +54,15 @@
                         <option value="de">Allemand</option>
                     </select>
                 </div>
-                <div class="lang-arrow">→</div>
+                <div class="lang-arrow" style="display: none">→</div>
                 <div class="lang-block">
                     <label for="langue-cible">Traduit en</label>
                         <select id="langue-cible">
                         <option value="en" selected>Anglais</option>
                         <option value="fr">Français</option>
-                        <option value="zh">Chinois</option>
+                        <!-- <option value="zh">Chinois</option>
                         <option value="es">Espagnol</option>
-                        <option value="de">Allemand</option>
+                        <option value="de">Allemand</option> -->
                     </select>
                 </div>
             </div>
@@ -88,6 +87,11 @@
             <button type="button" class="icon-btn" id="export-srt-btn">Exporter .srt</button>
             <button type="button" class="icon-btn" id="new-btn">Nouvelle vidéo</button>
         </div>
+        <div class="result-stats">
+            <span id="stat-fichier">—</span>
+            <span id="stat-segments">—</span>
+            <span id="stat-duree">—</span>
+        </div>
         <div class="result-layout">
             <div class="player-card">
                 <div class="video-wrap">
@@ -104,11 +108,12 @@
                         <div class="seek-fill"></div>
                     </div>
                     <span id="time-total">0:00</span>
+                    <button type="button" id="fullscreen-btn">⛶</button>
                 </div>
             </div>
             <div class="transcript-card">
                 <div class="transcript-toolbar">
-                    <button type="button" class="tab">Bilingue</button>
+                    <button type="button" class="tab active">Bilingue</button>
                     <button type="button" class="tab">Original</button>
                     <button type="button" class="tab">Traduit</button>
                 </div>
