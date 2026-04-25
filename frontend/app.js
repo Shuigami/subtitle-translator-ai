@@ -103,6 +103,7 @@ async function appelAPI() {
         }
 
         const data = await response.json();
+        console.log(data.segments[0])
         langueDetectee = data.language || 'inconnue';
         // console.log(data);
 
@@ -115,7 +116,8 @@ async function appelAPI() {
                 start: seg.start,
                 end: seg.end,
 
-                original: seg.text,
+                // original: seg.text,
+                original: seg.original_text,
                 translated: seg.translated_text ?? seg.text
             });
         });
