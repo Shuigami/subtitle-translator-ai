@@ -103,7 +103,6 @@ async function appelAPI() {
         }
 
         const data = await response.json();
-        console.log(data.segments[0])
         langueDetectee = data.language || 'inconnue';
         // console.log(data);
 
@@ -351,8 +350,6 @@ fileInput.addEventListener('change', function() {
         fichierSelectionne = fileInput.files[0];
         const fileNameEl = document.getElementById('file-name');
         const fileInfoEl = document.getElementById('file-info');
-        console.log('file-name:', fileNameEl);
-        console.log('file-info:', fileInfoEl);
         if (fileNameEl) fileNameEl.textContent = '🎬 ' + fichierSelectionne.name;
         if (fileInfoEl) fileInfoEl.style.display = 'block';
     }

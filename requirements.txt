@@ -1,10 +1,10 @@
-# No Python packages are required for the current audio extraction script.
-# Install the system dependency separately:
-#   Ubuntu/Debian: sudo apt install ffmpeg
-#   Fedora: sudo dnf install ffmpeg
-#   Arch: sudo pacman -S ffmpeg
+# Prefer: uv sync   or   pip install -e .
+# System: ffmpeg (PATH) required for audio extraction.
 
+fastapi>=0.115
 openai-whisper
+python-multipart
 sentencepiece
 torch
 transformers
+uvicorn[standard]>=0.32

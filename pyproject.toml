@@ -1,10 +1,22 @@
 [project]
-name = "subtitles"
+name = "subtitle-translator-ai"
 version = "0.1.0"
+description = "Video subtitles: Whisper transcription + MarianMT translation + web UI."
+readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-	"openai-whisper",
-	"sentencepiece",
-	"torch",
-	"transformers",
+    "fastapi>=0.115",
+    "openai-whisper",
+    "python-multipart",
+    "sentencepiece",
+    "torch",
+    "transformers",
+    "uvicorn[standard]>=0.32",
 ]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["subtitle_translator"]

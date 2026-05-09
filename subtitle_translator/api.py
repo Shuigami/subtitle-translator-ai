@@ -1,15 +1,16 @@
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException
-from fastapi.responses import FileResponse
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
-import shutil
 import os
+import shutil
 
-from backend.pipeline import process_video
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
-app = FastAPI()
+from subtitle_translator.paths import FRONTEND_DIR, OUTPUT_DIR, UPLOAD_DIR
+from subtitle_translator.pipeline import process_video
 
-# pour faire foncitonner avec le js
+app = FastAPI(title="Subtitle Translator", version="0.1.0")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -17,29 +18,22 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-UPLOAD_FOLDER = "uploads"
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
-
-OUTPUT_FOLDER = "outputs"
-os.makedirs(OUTPUT_FOLDER, exist_ok=True)
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 @app.post("/process-video")
 async def process(
     video: UploadFile = File(...),
-    target_language: str = Form("en")
+    target_language: str = Form("en"),
 ):
+    safe_name = os.path.basename(video.filename or "upload")
+    video_path = UPLOAD_DIR / safe_name
 
-    video_path = os.path.join(UPLOAD_FOLDER, video.filename)
-
-    # save video
     with open(video_path, "wb") as buffer:
         shutil.copyfileobj(video.file, buffer)
 
-    print(f"Video saved at {video_path}")
-
-    # run pipeline
-    result = process_video(video_path, target_language=target_language)
+    result = process_video(str(video_path), target_language=target_language)
 
     srt_filename = os.path.basename(result["srt_path"])
     result["download_url"] = f"/download-srt/{srt_filename}"
@@ -51,18 +45,20 @@ async def process(
 def health():
     return {"status": "ok"}
 
+
 @app.get("/download-srt/{filename}")
 def download_srt(filename: str):
     safe_filename = os.path.basename(filename)
-    file_path = os.path.join(OUTPUT_FOLDER, safe_filename)
+    file_path = OUTPUT_DIR / safe_filename
 
-    if not os.path.exists(file_path):
+    if not file_path.is_file():
         raise HTTPException(status_code=404, detail="SRT file not found.")
 
     return FileResponse(
         path=file_path,
         media_type="application/x-subrip",
-        filename=safe_filename
+        filename=safe_filename,
     )
 
-app.mount("/", StaticFiles(directory="frontend", html=True), name="frontend")
+
+app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

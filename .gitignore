@@ -7,8 +7,10 @@ __pycache__/
 *.pyc
 .venv
 
-# Data
+# Data / generated
 uploads/
+outputs/*
+!outputs/.gitkeep
 data/
 *.wav
 
